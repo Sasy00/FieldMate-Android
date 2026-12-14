@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Testi dell'app (in italiano). Gli apostrofi vanno scritti \' -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="it">
+    <string name="app_name">FieldMate</string>
+
+    <!-- comuni -->
+    <string name="annulla">Annulla</string>
+    <string name="chiudi">Chiudi</string>
+    <string name="salva">Salva</string>
+    <string name="aggiungi">Aggiungi</string>
+    <string name="elimina">Elimina</string>
+    <string name="indietro">Indietro</string>
+    <string name="sincronizza_ora">Sincronizza ora</string>
+    <string name="ultima_sincronizzazione">Ultima sincronizzazione: %1$s</string>
+    <string name="coda_vuota">Tutto inviato al server</string>
+    <string name="coda_in_attesa">Offline · %1$d da inviare: partiranno da sole appena c\'è rete</string>
+    <string name="ruolo_docente">Docente</string>
+    <string name="ruolo_studente">Studente</string>
+    <string name="leader_tu">Sei il leader</string>
+    <string name="leader_altro">Scrive il leader</string>
+
+    <!-- barra in basso e titoli -->
+    <string name="nav_mappa">Mappa</string>
+    <string name="nav_rilevazioni">Rilevazioni</string>
+    <string name="nav_rubrica">Rubrica</string>
+    <string name="nav_profilo">Profilo</string>
+    <string name="nav_avanzamento">Avanzamento</string>
+    <string name="titolo_accesso">Accesso</string>
+    <string name="titolo_escursioni">Escursioni</string>
+    <string name="titolo_scheda">Rilevazione</string>
+    <string name="titolo_sos">SOS</string>
+
+    <!-- accesso -->
+    <string name="login_sottotitolo">Rilevazioni sul campo · Ca\' Foscari</string>
+    <string name="login_titolo">Accedi</string>
+    <string name="login_email">Email di ateneo</string>
+    <string name="login_password">Password</string>
+    <string name="login_accedi">Accedi</string>
+    <string name="login_offline">Dopo il primo accesso l\'app funziona anche senza rete.</string>
+    <string name="login_avviso_sos">In caso di emergenza chiama il 112. Il pulsante SOS è sempre disponibile dopo l\'accesso.</string>
+    <string name="login_piede">Gruppo RNPZ · Ingegneria del Software 2026/27</string>
+
+    <!-- escursioni e «pronto a partire» -->
+    <string name="escursioni_assegnate">Escursioni assegnate</string>
+    <string name="escursioni_nessuna">Nessuna escursione assegnata.</string>
+    <string name="escursioni_ricarica">Ricarica l\'elenco</string>
+    <string name="escursioni_scarica">Scarica</string>
+    <string name="escursioni_aggiorna">Aggiorna</string>
+    <string name="escursioni_pronto">Pronto a partire?</string>
+    <string name="escursioni_controlla">Controlla prima di perdere la rete:</string>
+    <string name="escursioni_permessi">Concedi i permessi</string>
+    <string name="escursioni_inizia">Inizia l\'escursione</string>
+    <string name="pronto_configurazione">Configurazione delle attività (versione %1$d)</string>
+    <string name="pronto_specie">Catalogo delle specie: %1$d specie</string>
+    <string name="pronto_rubrica">Rubrica di emergenza: %1$d contatti</string>
+    <string name="pronto_mappa">Mappa: aprila ora con la rete per salvare le tessere della zona</string>
+    <string name="pronto_gps_ok">Posizione GPS consentita</string>
+    <string name="pronto_gps_manca">Manca il permesso di posizione (GPS)</string>
+    <string name="pronto_sms_ok">SMS consentiti (SOS ai docenti)</string>
+    <string name="pronto_sms_manca">Manca il permesso SMS: l\'SOS non potrà avvisare i docenti da solo</string>
+
+    <!-- mappa -->
+    <string name="mappa_attesa_gps">In attesa del GPS…</string>
+    <string name="mappa_accuratezza">GPS</string>
+    <string name="mappa_imprecisa">Posizione poco precisa: spostati all\'aperto</string>
+    <string name="mappa_simulata">Posizione simulata: verrà segnata come non attendibile</string>
+    <string name="mappa_permesso_negato">Senza permesso di posizione: tieni premuto sulla mappa per indicare un punto</string>
+    <string name="mappa_da_inviare">%1$d da inviare</string>
+    <string name="mappa_tutto_inviato">Tutto inviato</string>
+    <string name="mappa_centra">Centra sulla mia posizione</string>
+    <string name="mappa_nuova">Nuova rilevazione</string>
+    <string name="mappa_solo_leader">Registra i punti il leader del gruppo: qui puoi consultarli</string>
+    <string name="mappa_attribuzione">© OpenStreetMap contributors</string>
+    <string name="mappa_tu_sei_qui">Sei qui</string>
+    <string name="mappa_scegli_attivita">Quale attività?</string>
+    <string name="mappa_scegli_punto">Punto di campionamento</string>
+    <string name="mappa_nessuna_attivita">Nessuna attività nel pacchetto: aggiornalo dal profilo</string>
+    <string name="mappa_serve_posizione">Posizione GPS non ancora disponibile: attendi o tieni premuto sulla mappa nel punto giusto</string>
+    <string name="mappa_registrata_imprecisa">Attenzione: GPS poco preciso (%1$s)</string>
+
+    <!-- elenco delle rilevazioni -->
+    <string name="rilevazioni_titolo">Rilevazioni</string>
+    <string name="rilevazioni_vuoto">Ancora nessuna rilevazione. Il leader le crea dalla mappa con «Nuova rilevazione».</string>
+    <string name="invio_in_coda">In coda</string>
+    <string name="invio_inviata">Inviata</string>
+    <string name="invio_non_accettata">Non accettata</string>
+
+    <!-- scheda -->
+    <string name="scheda_posizione">Posizione</string>
+    <string name="scheda_usa_gps">Usa la posizione GPS attuale</string>
+    <string name="scheda_usa_gps_accuratezza">Usa la posizione GPS attuale (%1$s)</string>
+    <string name="scheda_nessuna_posizione">Nessuna posizione registrata</string>
+    <string name="scheda_senza_posizione">Senza posizione</string>
+    <string name="scheda_posizione_manuale">Posizione indicata a mano</string>
+    <string name="scheda_posizione_simulata">GPS non attendibile</string>
+    <string name="scheda_punto">Punto di campionamento</string>
+    <string name="scheda_campi">Scheda</string>
+    <string name="scheda_misure">Misure</string>
+    <string name="scheda_intervallo">Da %1$s a %2$s</string>
+    <string name="scheda_nota_fuori_range">Nota (obbligatoria fuori intervallo)</string>
+    <string name="scheda_fuori_range_salvato">Fuori dall\'intervallo operativo: salvato con la nota</string>
+    <string name="scheda_giaciture">Giaciture</string>
+    <string name="scheda_aggiungi_giacitura">Aggiungi giacitura</string>
+    <string name="scheda_nessuna_giacitura">Nessuna giacitura.</string>
+    <string name="scheda_specie">Specie osservate</string>
+    <string name="scheda_cerca_specie">Cerca una specie nel catalogo</string>
+    <string name="scheda_nessuna_specie">Nessuna specie.</string>
+    <string name="scheda_specie_sconosciuta">Specie non nel catalogo</string>
+    <string name="scheda_abbondanza">Abbondanza %1$s</string>
+    <string name="scheda_abbondanza_di">Abbondanza di %1$s</string>
+    <string name="scheda_foto">Foto</string>
+    <string name="scheda_scatta_foto">Scatta una foto</string>
+    <string name="scheda_nessuna_foto">Nessuna foto.</string>
+    <string name="scheda_salvato">Salvato sul telefono alle %1$s</string>
+    <string name="scheda_commento_docente">Commento del docente: %1$s</string>
+    <string name="scheda_consegna">Consegna</string>
+    <string name="scheda_consegna_titolo">Consegnare la rilevazione?</string>
+    <string name="scheda_consegna_messaggio">Dopo la consegna la rilevazione non si può più modificare, a meno che il docente non la restituisca.</string>
+    <string name="scheda_non_disponibile">Questa rilevazione non è più disponibile</string>
+    <string name="giacitura_tipo">Tipo</string>
+    <string name="giacitura_direzione">Direzione di immersione (0–360)</string>
+    <string name="giacitura_inclinazione">Inclinazione (0–90)</string>
+    <string name="giacitura_valori">%1$s° / %2$s°</string>
+    <string name="foto_salva">Nota della foto</string>
+    <string name="foto_nota">Cosa mostra la foto? (facoltativo)</string>
+    <string name="foto_senza_nota">Senza nota</string>
+    <string name="foto_errore">Impossibile preparare il file della foto</string>
+    <string name="foto_nessuna_fotocamera">Nessuna app fotocamera disponibile</string>
+
+    <plurals name="scheda_mancano">
+        <item quantity="one">Manca %1$d campo obbligatorio: %2$s</item>
+        <item quantity="many">Mancano %1$d campi obbligatori: %2$s</item>
+        <item quantity="other">Mancano %1$d campi obbligatori: %2$s</item>
+    </plurals>
+    <plurals name="scheda_consegna_mancanti">
+        <item quantity="one">Consegna (%1$d campo mancante)</item>
+        <item quantity="many">Consegna (%1$d campi mancanti)</item>
+        <item quantity="other">Consegna (%1$d campi mancanti)</item>
+    </plurals>
+
+    <!-- rubrica -->
+    <string name="rubrica_rientro">Rientro previsto alle %1$s</string>
+    <string name="rubrica_rientro_assente">Orario di rientro non indicato</string>
+    <string name="rubrica_contatti">Contatti di emergenza</string>
+    <string name="rubrica_nota">Chiamate e SMS usano la rete telefonica: funzionano anche senza internet, se c\'è campo.</string>
+    <string name="rubrica_chiama">Chiama</string>
+    <string name="rubrica_sms">Scrivi un SMS</string>
+    <string name="rubrica_non_supportato">Questo telefono non può chiamare o mandare SMS</string>
+
+    <!-- profilo -->
+    <string name="profilo_escursione">Escursione</string>
+    <string name="profilo_nessuna_escursione">Nessuna escursione scaricata</string>
+    <string name="profilo_area_docente">Area docente</string>
+    <string name="profilo_senza_gruppo">Non sei in un gruppo</string>
+    <string name="profilo_gruppo_leader">Gruppo %1$s · sei il leader</string>
+    <string name="profilo_gruppo_membro">Gruppo %1$s · scrive il leader</string>
+    <string name="profilo_sincronizzazione">Sincronizzazione</string>
+    <string name="profilo_cambia_escursione">Cambia escursione</string>
+    <string name="profilo_esci">Esci</string>
+    <string name="profilo_esci_messaggio">I dati dell\'escursione verranno cancellati da questo telefono. Per rientrare servirà la rete.</string>
+    <string name="profilo_versione">FieldMate 1.0 · codice scritto con l\'aiuto di Claude e rivisto dal team RNPZ</string>
+    <plurals name="profilo_esci_con_coda">
+        <item quantity="one">Attenzione: %1$d modifica non è ancora stata inviata al server e andrà persa. Esci comunque?</item>
+        <item quantity="many">Attenzione: %1$d modifiche non sono ancora state inviate al server e andranno perse. Esci comunque?</item>
+        <item quantity="other">Attenzione: %1$d modifiche non sono ancora state inviate al server e andranno perse. Esci comunque?</item>
+    </plurals>
+
+    <!-- SOS -->
+    <string name="sos">SOS</string>
+    <string name="sos_descrizione">SOS: tieni premuto 3 secondi per chiedere aiuto</string>
+    <string name="sos_tieni_premuto">Tieni premuto 3 secondi per lanciare l\'SOS</string>
+    <string name="sos_conto">Tra %1$d secondi chiamiamo il 112 e avvisiamo i docenti con un SMS</string>
+    <string name="sos_annulla">ANNULLA</string>
+    <string name="sos_annullato">SOS annullato</string>
+    <string name="sos_invio">Invio in corso…</string>
+    <string name="sos_cosa_inviamo">Cosa inviamo</string>
+    <string name="sos_posizione">Posizione: %1$s %2$s</string>
+    <string name="sos_posizione_assente">Posizione: non disponibile (GPS in attesa)</string>
+    <string name="sos_gruppo">gruppo %1$s</string>
+    <string name="sos_chiama_112">Chiama il 112</string>
+    <string name="sos_sms_manuale">Invia l\'SMS dall\'app dei messaggi</string>
+    <string name="sos_gia_inviato">Hai già lanciato un SOS meno di 2 minuti fa e i docenti sono stati avvisati. Se serve, chiama subito il 112.</string>
+    <string name="sos_nessun_docente">SOS registrato. Nella rubrica non ci sono docenti da avvisare: chiama il 112.</string>
+    <string name="sos_sms_non_riusciti">SOS registrato, ma gli SMS non sono partiti (manca la SIM o il campo). Prova dall\'app dei messaggi e chiama il 112.</string>
+    <string name="sos_sms_senza_permesso">SOS registrato. Senza il permesso SMS l\'app non può avvisare i docenti da sola: invia l\'SMS dall\'app dei messaggi e chiama il 112.</string>
+    <plurals name="sos_docenti">
+        <item quantity="one">SMS a %1$d docente</item>
+        <item quantity="many">SMS a %1$d docenti</item>
+        <item quantity="other">SMS a %1$d docenti</item>
+    </plurals>
+    <plurals name="sos_sms_inviati">
+        <item quantity="one">SMS inviato a %1$d docente. Ora chiama il 112.</item>
+        <item quantity="many">SMS inviati a %1$d docenti. Ora chiama il 112.</item>
+        <item quantity="other">SMS inviati a %1$d docenti. Ora chiama il 112.</item>
+    </plurals>
+
+    <!-- area docente -->
+    <string name="docente_gruppi">Gruppi</string>
+    <string name="docente_conteggi">Rilevazioni: %1$d · bozze %2$d · consegnate %3$d · restituite %4$d · pubblicate %5$d</string>
+    <string name="docente_da_rivedere">Da rivedere</string>
+    <string name="docente_nessuna_da_rivedere">Nessuna rilevazione consegnata da rivedere.</string>
+    <string name="docente_aggiorna">Aggiorna</string>
+    <string name="docente_restituisci">Restituisci</string>
+    <string name="docente_restituisci_messaggio">Il gruppo ritroverà la rilevazione modificabile, con il tuo commento.</string>
+    <string name="docente_commento">Commento per il gruppo</string>
+    <string name="docente_commento_obbligatorio">Scrivi un commento per il gruppo</string>
+    <string name="docente_pubblica">Pubblica</string>
+    <string name="docente_pubblica_messaggio">La rilevazione entrerà nel dataset dell\'escursione.</string>
+</resources>

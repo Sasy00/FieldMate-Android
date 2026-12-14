@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette della guida di stile del D5 (Sezione 4): verde istituzionale, un colore per disciplina,
+     giallo per gli avvisi e rosso riservato all'SOS. -->
+<resources>
+    <color name="verde">#2E7D32</color>
+    <color name="verde_scuro">#1B5E20</color>
+    <color name="verde_chiaro">#E8F5E9</color>
+    <color name="sfondo">#F5F7F2</color>
+    <color name="bianco">#FFFFFF</color>
+    <color name="testo">#1C1B1F</color>
+    <color name="testo_secondario">#5F6368</color>
+    <color name="bordo">#DDE3D8</color>
+    <color name="sottotitolo_barra">#D7EED8</color>
+
+    <color name="geologia">#8D6E63</color>
+    <color name="geologia_chiaro">#EFEBE9</color>
+    <color name="botanica">#2E7D32</color>
+    <color name="botanica_chiaro">#E8F5E9</color>
+    <color name="chimica">#00838F</color>
+    <color name="chimica_chiaro">#E0F7FA</color>
+    <color name="altro_gruppo">#90A4AE</color>
+    <color name="posizione">#1E88E5</color>
+
+    <color name="avviso_scuro">#7A5C00</color>
+    <color name="avviso_chiaro">#FFF8E1</color>
+    <color name="sos">#C62828</color>
+    <color name="sos_chiaro">#FFEBEE</color>
+</resources>

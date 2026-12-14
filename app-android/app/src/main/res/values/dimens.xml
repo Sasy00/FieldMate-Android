@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margine">16dp</dimen>
+    <!-- spazio in fondo alle schermate scorrevoli, per non finire sotto il pulsante SOS -->
+    <dimen name="spazio_sos">104dp</dimen>
+    <dimen name="tocco_minimo">48dp</dimen>
+    <dimen name="pulsante_sos">72dp</dimen>
+</resources>

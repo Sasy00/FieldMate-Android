@@ -1,15 +1,21 @@
+# ---------------------------------------------------------------- app Android (app-android/)
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
+.gradle/
+local.properties
+app-android/.idea/caches
+app-android/.idea/libraries
+app-android/.idea/modules.xml
+app-android/.idea/workspace.xml
+app-android/.idea/navEditor.xml
+app-android/.idea/assetWizardSettings.xml
+app-android/build/
+app-android/captures/
 .externalNativeBuild
 .cxx
-local.properties
+.DS_Store
+
+# ---------------------------------------------------------------- server (server/)
+node_modules/
+.env
+coverage/
+server/uploads/

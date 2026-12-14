@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scheda di una rilevazione (mockup d, e, f): i campi cambiano con la disciplina e con la configurazione del docente.
+     Ogni campo si salva sul telefono appena lo si lascia. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/indietro"
+        app:navigationIcon="@drawable/ic_indietro"
+        app:title="@string/titolo_scheda" />
+
+    <!-- striscia del colore della disciplina -->
+    <View
+        android:id="@+id/barraDisciplina"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:background="@color/verde" />
+
+    <ScrollView
+        android:id="@+id/scorrimento"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine">
+
+            <!-- etichette: gruppo, ora, accuratezza GPS, stato -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/etichettaGruppo"
+                        style="@style/FieldMate.Etichetta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/etichettaOra"
+                        style="@style/FieldMate.Etichetta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/etichettaGps"
+                        style="@style/FieldMate.Etichetta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/etichettaStato"
+                        style="@style/FieldMate.Etichetta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/testoSolaLettura"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/sfondo_informazione"
+                android:padding="16dp"
+                android:textColor="@color/verde_scuro"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/testoCommento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/sfondo_avviso"
+                android:padding="16dp"
+                android:textColor="@color/avviso_scuro"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/testoMancanti"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/sfondo_avviso"
+                android:padding="16dp"
+                android:textColor="@color/avviso_scuro"
+                android:visibility="gone" />
+
+            <!-- Posizione e punto di campionamento -->
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/scheda_posizione" />
+
+            <TextView
+                android:id="@+id/testoPosizione"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsantePosizione"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/scheda_usa_gps"
+                app:icon="@drawable/ic_mia_posizione" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoPunto"
+                style="@style/FieldMate.CampoScelta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/scheda_punto"
+                android:visibility="gone">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/testoPunto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Campi della scheda o misure di chimica, creati dalla configurazione -->
+            <TextView
+                android:id="@+id/titoloCampi"
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:id="@+id/contenitoreCampi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Geologia: giaciture -->
+            <LinearLayout
+                android:id="@+id/sezioneGiaciture"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/FieldMate.TitoloSezione"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scheda_giaciture" />
+
+                <LinearLayout
+                    android:id="@+id/elencoGiaciture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/pulsanteGiacitura"
+                    style="@style/Widget.Material3.Button.TextButton.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/tocco_minimo"
+                    android:text="@string/scheda_aggiungi_giacitura"
+                    app:icon="@drawable/ic_aggiungi" />
+            </LinearLayout>
+
+            <!-- Botanica: specie osservate -->
+            <LinearLayout
+                android:id="@+id/sezioneSpecie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/FieldMate.TitoloSezione"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scheda_specie" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/campoCercaSpecie"
+                    style="@style/FieldMate.Campo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/scheda_cerca_specie">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/testoCercaSpecie"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:completionThreshold="2"
+                        android:imeOptions="actionDone"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:id="@+id/elencoSpecie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Foto, per tutte le discipline -->
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/scheda_foto" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/elencoFoto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteFoto"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/scheda_scatta_foto"
+                app:icon="@drawable/ic_foto" />
+
+            <TextView
+                android:id="@+id/testoSalvato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/verde_scuro"
+                app:drawableStartCompat="@drawable/ic_spunta"
+                app:drawableTint="@color/verde" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Azioni in fondo: consegna (leader) oppure restituisci / pubblica (docente) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pulsanteConsegna"
+        style="@style/FieldMate.Pulsante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margine"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/spazio_sos"
+        android:layout_marginBottom="@dimen/margine"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/sezioneDocente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/margine"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsanteRestituisci"
+            style="@style/FieldMate.PulsanteBordato"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/docente_restituisci" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsantePubblica"
+            style="@style/FieldMate.Pulsante"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/docente_pubblica" />
+    </LinearLayout>
+</LinearLayout>

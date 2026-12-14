@@ -1,0 +1,376 @@
+// FieldMate – schema del database del server (PostgreSQL), uguale a fieldmate_v2.dbml del D5 (26 tabelle).
+// Un model per tabella, con gli stessi nomi di tabelle e colonne del D5.
+// I vincoli CHECK e la sequenza modifica_seq non si esprimono in Prisma: stanno nella migrazione
+// iniziale prisma/migrations/0_init/migration.sql (D5, Sezione 3.1).
+// Le tabelle della versione 1.1 (sinonimo, superficie, dato_storico, check_in) ci sono già, ma il server 1.0 non le usa.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- persone e organizzazione
+
+model utente {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email              String               @unique
+  nome               String
+  cognome            String
+  ruolo              String
+  password_hash      String
+  telefono           String?
+  tentativi_falliti  Int                  @default(0)
+  bloccato_fino      DateTime?            @db.Timestamptz(6)
+  attivo             Boolean              @default(true)
+  creato_il          DateTime             @default(now()) @db.Timestamptz(6)
+  appartenenze       appartenenza[]
+  escursioni_docente escursione_docente[]
+  gruppi_guidati     gruppo[]
+  rilevazioni        rilevazione[]
+  modifiche          registro_modifiche[]
+  eventi_sos         evento_sos[]
+  check_in           check_in[]
+  accessi            registro_accessi[]
+}
+
+model anno_accademico {
+  id         Int          @id @default(autoincrement())
+  etichetta  String       @unique
+  escursioni escursione[]
+}
+
+model escursione {
+  id             Int                   @id @default(autoincrement())
+  anno_id        Int
+  nome           String
+  tipo           String
+  data           DateTime              @db.Date
+  orario_rientro DateTime?             @db.Time(6)
+  area_mappa     Json?
+  creata_il      DateTime              @default(now()) @db.Timestamptz(6)
+  anno           anno_accademico       @relation(fields: [anno_id], references: [id])
+  docenti        escursione_docente[]
+  gruppi         gruppo[]
+  attivita       attivita[]
+  punti          punto_campionamento[]
+  contatti       contatto_emergenza[]
+}
+
+model escursione_docente {
+  escursione_id Int
+  docente_id    String     @db.Uuid
+  escursione    escursione @relation(fields: [escursione_id], references: [id], onDelete: Cascade)
+  docente       utente     @relation(fields: [docente_id], references: [id])
+
+  @@id([escursione_id, docente_id])
+}
+
+// CR-01: ogni gruppo ha un leader, l'unico che crea, modifica e consegna le rilevazioni del gruppo.
+model gruppo {
+  id            Int            @id @default(autoincrement())
+  escursione_id Int
+  nome          String
+  leader_id     String?        @db.Uuid
+  escursione    escursione     @relation(fields: [escursione_id], references: [id], onDelete: Cascade)
+  leader        utente?        @relation(fields: [leader_id], references: [id])
+  membri        appartenenza[]
+  rilevazioni   rilevazione[]
+  eventi_sos    evento_sos[]
+  check_in      check_in[]
+
+  @@unique([escursione_id, nome])
+  @@unique([id, escursione_id])
+}
+
+// Un solo gruppo per escursione per ogni studente (RF03).
+model appartenenza {
+  utente_id     String @db.Uuid
+  gruppo_id     Int
+  escursione_id Int
+  utente        utente @relation(fields: [utente_id], references: [id])
+  gruppo        gruppo @relation(fields: [gruppo_id, escursione_id], references: [id, escursione_id], onDelete: Cascade)
+
+  @@id([utente_id, gruppo_id])
+  @@unique([utente_id, escursione_id])
+}
+
+model attivita {
+  id             Int              @id @default(autoincrement())
+  escursione_id  Int
+  disciplina     String
+  nome           String
+  escursione     escursione       @relation(fields: [escursione_id], references: [id], onDelete: Cascade)
+  configurazioni configurazione[]
+  rilevazioni    rilevazione[]
+
+  @@unique([escursione_id, disciplina, nome])
+}
+
+// Configurazione versionata: campi, unità, intervalli e regole di visibilità (RF04).
+model configurazione {
+  attivita_id       Int
+  versione          Int
+  campi             Json
+  regole_visibilita Json
+  pubblicata_il     DateTime @default(now()) @db.Timestamptz(6)
+  attivita          attivita @relation(fields: [attivita_id], references: [id], onDelete: Cascade)
+
+  @@id([attivita_id, versione])
+}
+
+model punto_campionamento {
+  id            Int           @id @default(autoincrement())
+  escursione_id Int
+  codice        String
+  descrizione   String?
+  lat           Float
+  lon           Float
+  riservato     Boolean       @default(false)
+  escursione    escursione    @relation(fields: [escursione_id], references: [id], onDelete: Cascade)
+  rilevazioni   rilevazione[]
+
+  @@unique([escursione_id, codice])
+}
+
+model contatto_emergenza {
+  id            Int        @id @default(autoincrement())
+  escursione_id Int
+  nome          String
+  ruolo         String?
+  telefono      String
+  escursione    escursione @relation(fields: [escursione_id], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- rilevazioni
+
+// Superclasse: dati comuni a tutte le discipline. id = UUID creato sul telefono.
+// versione rifiuta le modifiche superate, seq fa da cursore per la sincronizzazione.
+model rilevazione {
+  id                 String                @id @db.Uuid
+  attivita_id        Int
+  gruppo_id          Int
+  autore_id          String                @db.Uuid
+  punto_id           Int?
+  lat                Float?
+  lon                Float?
+  quota              Float?                @db.Real
+  accuratezza_m      Float?                @db.Real
+  fonte_posizione    String?
+  stato              String                @default("bozza")
+  versione           Int                   @default(1)
+  versione_config    Int
+  versione_catalogo  Int?
+  commento_docente   String?
+  creata_il          DateTime              @db.Timestamptz(6)
+  modificata_il      DateTime              @db.Timestamptz(6)
+  ricevuta_il        DateTime              @default(now()) @db.Timestamptz(6)
+  consegnata_il      DateTime?             @db.Timestamptz(6)
+  pubblicata_il      DateTime?             @db.Timestamptz(6)
+  seq                BigInt                @default(dbgenerated("nextval('modifica_seq'::regclass)"))
+  attivita           attivita              @relation(fields: [attivita_id], references: [id])
+  gruppo             gruppo                @relation(fields: [gruppo_id], references: [id])
+  autore             utente                @relation(fields: [autore_id], references: [id])
+  punto              punto_campionamento?  @relation(fields: [punto_id], references: [id])
+  scheda_geologia    scheda_geologia?
+  scheda_botanica    scheda_botanica?
+  misure             misura_chimica[]
+  foto               foto[]
+  modifiche_ricevute modifica_ricevuta[]
+  registro           registro_modifiche[]
+
+  @@index([gruppo_id])
+  @@index([attivita_id])
+  @@index([seq])
+}
+
+// Sottoclasse di rilevazione (stessa chiave, relazione 1:1).
+model scheda_geologia {
+  rilevazione_id String      @id @db.Uuid
+  litologia      String?
+  strutture      String?
+  note           String?
+  rilevazione    rilevazione @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+  giaciture      giacitura[]
+}
+
+model giacitura {
+  id             String          @id @db.Uuid
+  rilevazione_id String          @db.Uuid
+  tipo           String?
+  direzione      Decimal         @db.Decimal(5, 1)
+  inclinazione   Decimal         @db.Decimal(4, 1)
+  convenzione    String
+  fonte          String          @default("manuale")
+  scheda         scheda_geologia @relation(fields: [rilevazione_id], references: [rilevazione_id], onDelete: Cascade)
+}
+
+// Sottoclasse di rilevazione (stessa chiave, relazione 1:1). La quota è rilevazione.quota.
+model scheda_botanica {
+  rilevazione_id     String                @id @db.Uuid
+  superficie_id      String?               @db.Uuid
+  localita           String?
+  tipo_fisionomico   String?
+  substrato          String?
+  superficie_mq      Float?                @default(16) @db.Real
+  esposizione        String?
+  inclinazione_gradi Float?                @db.Real
+  copertura_totale   Int?
+  altezza_media_cm   Float?                @db.Real
+  note               String?
+  rilevazione        rilevazione           @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+  superficie         superficie?           @relation(fields: [superficie_id], references: [id])
+  osservazioni       osservazione_specie[]
+}
+
+model osservazione_specie {
+  id               String          @id @db.Uuid
+  rilevazione_id   String          @db.Uuid
+  specie_id        Int?
+  nome_provvisorio String?
+  abbondanza       String
+  scheda           scheda_botanica @relation(fields: [rilevazione_id], references: [rilevazione_id], onDelete: Cascade)
+  specie           specie?         @relation(fields: [specie_id], references: [id])
+
+  @@unique([rilevazione_id, specie_id])
+}
+
+// La chimica non ha una tabella scheda: le misure dipendono direttamente dalla rilevazione.
+model misura_chimica {
+  id             String      @id @db.Uuid
+  rilevazione_id String      @db.Uuid
+  parametro      String
+  valore         Decimal     @db.Decimal
+  unita          String
+  strumento      String?
+  flag_qualita   String      @default("ok")
+  nota           String?
+  misurata_il    DateTime    @db.Timestamptz(6)
+  rilevazione    rilevazione @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+}
+
+model foto {
+  id             String      @id @db.Uuid
+  rilevazione_id String      @db.Uuid
+  percorso_file  String?
+  nota           String?
+  lat            Float?
+  lon            Float?
+  annotazioni    Json?
+  scattata_il    DateTime    @db.Timestamptz(6)
+  rilevazione    rilevazione @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- catalogo e storico
+
+model specie {
+  id                Int                   @id @default(autoincrement())
+  nome_accettato    String
+  famiglia          String?
+  versione_catalogo Int
+  sinonimi          sinonimo[]
+  osservazioni      osservazione_specie[]
+
+  @@unique([nome_accettato, versione_catalogo])
+}
+
+model sinonimo {
+  nome      String
+  specie_id Int
+  specie    specie @relation(fields: [specie_id], references: [id], onDelete: Cascade)
+
+  @@id([nome, specie_id])
+}
+
+model superficie {
+  id                 String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  codice             String            @unique
+  lat                Float
+  lon                Float
+  orientamento_gradi Float?            @db.Real
+  anno_creazione     String?
+  schede             scheda_botanica[]
+}
+
+model dato_storico {
+  id           BigInt    @id @default(autoincrement())
+  anno         String
+  disciplina   String
+  punto_codice String
+  lat          Float?
+  lon          Float?
+  parametro    String
+  valore       Decimal?  @db.Decimal
+  valore_testo String?
+  unita        String?
+  rilevato_il  DateTime? @db.Date
+  fonte        String
+  importato_il DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@unique([anno, disciplina, punto_codice, parametro, rilevato_il])
+}
+
+// ---------------------------------------------------------------- sincronizzazione e revisione
+
+// Modifiche già ricevute: rendono idempotente il push (RNF14).
+model modifica_ricevuta {
+  id_modifica    String      @id @db.Uuid
+  rilevazione_id String      @db.Uuid
+  esito          String
+  ricevuta_il    DateTime    @default(now()) @db.Timestamptz(6)
+  rilevazione    rilevazione @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+}
+
+// Restituzioni e pubblicazioni del docente, con autore e ora (RF28).
+model registro_modifiche {
+  id             BigInt      @id @default(autoincrement())
+  rilevazione_id String      @db.Uuid
+  autore_id      String      @db.Uuid
+  azione         String
+  campo          String?
+  valore_prima   Json?
+  valore_dopo    Json?
+  commento       String?
+  modificato_il  DateTime    @default(now()) @db.Timestamptz(6)
+  rilevazione    rilevazione @relation(fields: [rilevazione_id], references: [id], onDelete: Cascade)
+  autore         utente      @relation(fields: [autore_id], references: [id])
+}
+
+// ---------------------------------------------------------------- sicurezza e registri
+
+model evento_sos {
+  id            String   @id @db.Uuid
+  utente_id     String   @db.Uuid
+  gruppo_id     Int
+  lat           Float?
+  lon           Float?
+  accuratezza_m Float?   @db.Real
+  avvenuto_il   DateTime @db.Timestamptz(6)
+  sms_inviato   Boolean  @default(false)
+  ricevuto_il   DateTime @default(now()) @db.Timestamptz(6)
+  utente        utente   @relation(fields: [utente_id], references: [id])
+  gruppo        gruppo   @relation(fields: [gruppo_id], references: [id])
+}
+
+model check_in {
+  id          String   @id @db.Uuid
+  gruppo_id   Int
+  utente_id   String   @db.Uuid
+  lat         Float?
+  lon         Float?
+  avvenuto_il DateTime @db.Timestamptz(6)
+  gruppo      gruppo   @relation(fields: [gruppo_id], references: [id])
+  utente      utente   @relation(fields: [utente_id], references: [id])
+}
+
+model registro_accessi {
+  id          BigInt   @id @default(autoincrement())
+  utente_id   String?  @db.Uuid
+  email       String?
+  evento      String
+  risorsa     String?
+  avvenuto_il DateTime @default(now()) @db.Timestamptz(6)
+  utente      utente?  @relation(fields: [utente_id], references: [id])
+}

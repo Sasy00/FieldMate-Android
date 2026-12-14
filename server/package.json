@@ -1,0 +1,38 @@
+{
+  "name": "fieldmate-server",
+  "version": "1.0.0",
+  "description": "Server REST di FieldMate, versione 1.0 (RNPZ Team): Node.js + Express + Prisma + PostgreSQL",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "start": "node src/server.js",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "db:reset": "node scripts/reset-db.js",
+    "test": "jest --runInBand"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcryptjs": "3.0.3",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "prisma": "7.10.1",
+    "supertest": "7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/test/env.js"
+    ]
+  }
+}

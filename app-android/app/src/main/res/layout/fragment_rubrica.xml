@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rubrica di emergenza dell'escursione (mockup h): orario di rientro e contatti da chiamare -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/nav_rubrica" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/spazio_sos">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine">
+
+            <TextView
+                android:id="@+id/testoRientro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sfondo_informazione"
+                android:padding="16dp"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/verde_scuro" />
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rubrica_contatti" />
+
+            <LinearLayout
+                android:id="@+id/elencoContatti"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/rubrica_nota"
+                android:textColor="@color/testo_secondario" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

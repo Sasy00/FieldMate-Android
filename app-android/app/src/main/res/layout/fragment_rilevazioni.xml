@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rilevazioni e sincronizzazione (mockup g) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/rilevazioni_titolo" />
+
+    <TextView
+        android:id="@+id/testoStatoCoda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margine"
+        android:background="@drawable/sfondo_informazione"
+        android:padding="16dp"
+        android:textColor="@color/verde_scuro" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/margine"
+            android:paddingEnd="@dimen/margine"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+        <TextView
+            android:id="@+id/testoVuoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/rilevazioni_vuoto"
+            android:textColor="@color/testo_secondario"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/testoUltimaSync"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margine"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/spazio_sos"
+        android:textColor="@color/testo_secondario" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pulsanteSincronizza"
+        style="@style/FieldMate.PulsanteBordato"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margine"
+        android:layout_marginEnd="@dimen/spazio_sos"
+        android:layout_marginBottom="@dimen/margine"
+        android:text="@string/sincronizza_ora"
+        app:icon="@drawable/ic_sincronizza" />
+</LinearLayout>

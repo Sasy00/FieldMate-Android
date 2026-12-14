@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOS (mockup i): conto alla rovescia annullabile, poi chiamata al 112 e SMS ai docenti -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sos"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/sos"
+            android:textAppearance="@style/TextAppearance.Material3.DisplayMedium"
+            android:textColor="@color/bianco"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/testoSecondi"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/sfondo_cerchio"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Material3.DisplayLarge"
+            android:textColor="@color/sos"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/testoMessaggio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textColor="@color/bianco" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/caricamento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/bianco" />
+
+        <!-- Cosa inviamo: posizione, gruppo, docenti avvisati -->
+        <LinearLayout
+            android:id="@+id/riquadroInvio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/sfondo_etichetta"
+            android:backgroundTint="#33FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sos_cosa_inviamo"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/bianco"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/testoCosaInviamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/bianco" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsanteAnnulla"
+            style="@style/FieldMate.Pulsante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:minHeight="72dp"
+            android:text="@string/sos_annulla"
+            android:textColor="@color/sos"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/bianco" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsanteChiama"
+            style="@style/FieldMate.Pulsante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/sos_chiama_112"
+            android:textColor="@color/sos"
+            android:visibility="gone"
+            app:backgroundTint="@color/bianco"
+            app:icon="@drawable/ic_telefono"
+            app:iconTint="@color/sos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsanteSms"
+            style="@style/FieldMate.PulsanteBordato"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sos_sms_manuale"
+            android:textColor="@color/bianco"
+            android:visibility="gone"
+            app:icon="@drawable/ic_messaggio"
+            app:iconTint="@color/bianco"
+            app:strokeColor="@color/bianco" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pulsanteChiudi"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="@dimen/tocco_minimo"
+            android:text="@string/chiudi"
+            android:textColor="@color/bianco"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

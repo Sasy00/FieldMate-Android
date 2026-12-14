@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Punto blu della posizione dell'utente sulla mappa -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="20dp" android:height="20dp" />
+    <solid android:color="@color/posizione" />
+    <stroke android:width="3dp" android:color="@color/bianco" />
+</shape>

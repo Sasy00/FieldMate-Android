@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escursioni assegnate e «pronto a partire» (mockup b): si scarica il pacchetto offline prima di perdere la rete -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/titolo_escursioni" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/caricamento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/testoErrore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/sfondo_avviso"
+                android:padding="16dp"
+                android:textColor="@color/avviso_scuro"
+                android:visibility="gone" />
+
+            <!-- Riepilogo dell'escursione scaricata -->
+            <LinearLayout
+                android:id="@+id/sezionePronto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/FieldMate.Riquadro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/testoEscursione"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/testoDettaglio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/testo_secondario" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/testoGruppo"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/etichettaLeader"
+                                style="@style/FieldMate.Etichetta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="0dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/testoAttivita"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/testo_secondario" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    style="@style/FieldMate.TitoloSezione"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/escursioni_pronto" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/escursioni_controlla"
+                    android:textColor="@color/testo_secondario" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/FieldMate.Riquadro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/rigaConfigurazione"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/rigaSpecie"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/rigaRubrica"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/rigaMappa"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/rigaPosizione"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/rigaSms"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/tocco_minimo"
+                            android:gravity="center_vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/pulsantePermessi"
+                    style="@style/FieldMate.PulsanteBordato"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/escursioni_permessi" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/pulsanteInizia"
+                    style="@style/FieldMate.Pulsante"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/escursioni_inizia" />
+
+                <TextView
+                    android:id="@+id/testoRientro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/testo_secondario" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/escursioni_assegnate" />
+
+            <LinearLayout
+                android:id="@+id/elencoEscursioni"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/testoVuoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/escursioni_nessuna"
+                android:textColor="@color/testo_secondario"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteRicarica"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/escursioni_ricarica" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

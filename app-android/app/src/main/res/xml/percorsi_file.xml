@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cartelle che il FileProvider può condividere: solo quella delle foto, nella memoria interna dell'app -->
+<paths>
+    <files-path name="foto" path="foto/" />
+</paths>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigazione tra le schermate (D5, diagramma di navigazione). Un'unica Activity con un Fragment per schermata.
+     La destinazione iniziale è la mappa: se non c'è una sessione valida MainActivity porta all'accesso. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mappaFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.rnpz.fieldmate.ui.login.LoginFragment"
+        android:label="@string/titolo_accesso" />
+
+    <fragment
+        android:id="@+id/escursioniFragment"
+        android:name="com.rnpz.fieldmate.ui.escursioni.EscursioniFragment"
+        android:label="@string/titolo_escursioni" />
+
+    <fragment
+        android:id="@+id/mappaFragment"
+        android:name="com.rnpz.fieldmate.ui.mappa.MappaFragment"
+        android:label="@string/nav_mappa" />
+
+    <fragment
+        android:id="@+id/rilevazioniFragment"
+        android:name="com.rnpz.fieldmate.ui.rilevazioni.RilevazioniFragment"
+        android:label="@string/nav_rilevazioni" />
+
+    <fragment
+        android:id="@+id/rubricaFragment"
+        android:name="com.rnpz.fieldmate.ui.rubrica.RubricaFragment"
+        android:label="@string/nav_rubrica" />
+
+    <fragment
+        android:id="@+id/profiloFragment"
+        android:name="com.rnpz.fieldmate.ui.profilo.ProfiloFragment"
+        android:label="@string/nav_profilo" />
+
+    <fragment
+        android:id="@+id/avanzamentoFragment"
+        android:name="com.rnpz.fieldmate.ui.docente.AvanzamentoFragment"
+        android:label="@string/nav_avanzamento" />
+
+    <fragment
+        android:id="@+id/schedaFragment"
+        android:name="com.rnpz.fieldmate.ui.scheda.SchedaFragment"
+        android:label="@string/titolo_scheda">
+        <argument
+            android:name="rilevazioneId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sosFragment"
+        android:name="com.rnpz.fieldmate.ui.sos.SosFragment"
+        android:label="@string/titolo_sos" />
+</navigation>

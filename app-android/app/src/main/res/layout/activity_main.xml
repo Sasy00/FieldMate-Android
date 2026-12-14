@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unica Activity dell'app: contenitore dei Fragment (Navigation), barra in basso e pulsante SOS sempre visibile.
+     Lo sfondo verde della radice compare sotto la barra di stato del telefono. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/radice"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/verde"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/contenuto"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/sfondo">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/navHost"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/nav_graph" />
+
+        <!-- SOS: si tiene premuto per 3 secondi (l'anello si riempie), poi parte il conto alla rovescia -->
+        <FrameLayout
+            android:id="@+id/gruppoSos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:visibility="gone">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressoSos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:max="100"
+                app:indicatorColor="@color/sos"
+                app:indicatorSize="88dp"
+                app:trackColor="@android:color/transparent"
+                app:trackThickness="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteSos"
+                android:layout_width="@dimen/pulsante_sos"
+                android:layout_height="@dimen/pulsante_sos"
+                android:layout_gravity="center"
+                android:contentDescription="@string/sos_descrizione"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="@string/sos"
+                android:textColor="@color/bianco"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/sos"
+                app:cornerRadius="36dp"
+                app:elevation="6dp" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navigazione"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bianco"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_navigazione" />
+</LinearLayout>

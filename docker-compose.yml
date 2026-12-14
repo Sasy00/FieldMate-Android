@@ -1,0 +1,20 @@
+# PostgreSQL per lo sviluppo di FieldMate.
+# Avvio: docker compose up -d   (dalla cartella principale del repository)
+# Crea il database «fieldmate» (usato dal server) e «fieldmate_test» (usato da npm test).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: fieldmate
+      POSTGRES_PASSWORD: fieldmate
+      POSTGRES_DB: fieldmate
+    ports:
+      # sul computer si usa la porta 5433: la 5432 è spesso occupata da un PostgreSQL già installato
+      - "5433:5432"
+    volumes:
+      - dati_postgres:/var/lib/postgresql/data
+      # eseguito solo al primo avvio, quando il volume è vuoto
+      - ./server/prisma/crea-database-test.sql:/docker-entrypoint-initdb.d/crea-database-test.sql:ro
+
+volumes:
+  dati_postgres:

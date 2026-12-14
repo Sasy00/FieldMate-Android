@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Area docente (mockup l): avanzamento dei gruppi e rilevazioni consegnate da rivedere -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/nav_avanzamento" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/caricamento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine">
+
+            <TextView
+                android:id="@+id/testoErrore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/sfondo_avviso"
+                android:padding="16dp"
+                android:textColor="@color/avviso_scuro"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:text="@string/docente_gruppi" />
+
+            <LinearLayout
+                android:id="@+id/elencoGruppi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/titoloDaRivedere"
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/docente_da_rivedere" />
+
+            <LinearLayout
+                android:id="@+id/elencoDaRivedere"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/testoNessunaDaRivedere"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/docente_nessuna_da_rivedere"
+                android:textColor="@color/testo_secondario"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pulsanteAggiorna"
+        style="@style/FieldMate.PulsanteBordato"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margine"
+        android:text="@string/docente_aggiorna"
+        app:icon="@drawable/ic_sincronizza" />
+</LinearLayout>
