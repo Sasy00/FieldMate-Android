@@ -116,9 +116,10 @@ public class MainActivity extends AppCompatActivity {
             if (corrente != R.id.escursioniFragment) navigazione.navigate(R.id.escursioniFragment, null, svuotaPila());
         } else if (corrente == R.id.loginFragment) {
             vaiAllaHome(s.isDocente());
-        } else if (s.isDocente() && corrente == R.id.mappaFragment) {
-            navigazione.navigate(R.id.avanzamentoFragment);
         }
+        /*else if (s.isDocente() && corrente == R.id.mappaFragment) {
+            navigazione.navigate(R.id.avanzamentoFragment);
+        }*/
     }
 
     /** Schermata iniziale dopo l'accesso o il download del pacchetto. */

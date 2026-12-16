@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una scelta nelle finestre della mappa, disegnata come un pulsante -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="4dp">
+
+    <TextView
+        android:id="@+id/testoScelta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sfondo_informazione"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:padding="16dp"
+        android:textColor="@color/verde_scuro"
+        android:textStyle="bold" />
+</FrameLayout>

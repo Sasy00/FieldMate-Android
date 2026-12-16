@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import android.widget.ArrayAdapter;
 /**
  * Mappa (mockup c, RF06–RF08). Mostra la posizione GPS, i punti di campionamento e le rilevazioni.
  * Il leader registra un nuovo punto con «Nuova rilevazione» (posizione GPS) oppure tenendo premuto
@@ -251,7 +252,8 @@ public class MappaFragment extends Fragment {
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.mappa_scegli_attivita)
-                .setItems(nomi, (dialogo, scelta) -> attivitaScelta(attivita.get(scelta), posizione))
+                //.setItems(nomi, (dialogo, scelta) -> attivitaScelta(attivita.get(scelta), posizione))
+                .setAdapter(new ArrayAdapter<>(requireContext(), R.layout.item_scelta, R.id.testoScelta, nomi), (dialogo, scelta) -> attivitaScelta(attivita.get(scelta), posizione))
                 .setNegativeButton(R.string.annulla, null)
                 .show();
     }
@@ -283,7 +285,8 @@ public class MappaFragment extends Fragment {
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.mappa_scegli_punto)
-                .setItems(nomi, (dialogo, scelta) -> {
+                //.setItems(nomi, (dialogo, scelta) -> {
+                .setAdapter(new ArrayAdapter<>(requireContext(), R.layout.item_scelta, R.id.testoScelta, nomi), (dialogo, scelta) -> {
                     PuntoCampionamentoEntity p = ordinati.get(scelta);
                     // senza GPS si usa la posizione nota del punto, segnata come manuale
                     registra(a, posizione != null ? posizione : Posizione.manuale(p.lat, p.lon), p.id);
