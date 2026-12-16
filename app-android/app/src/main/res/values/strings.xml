@@ -46,6 +46,7 @@
     <string name="escursioni_ricarica">Ricarica l\'elenco</string>
     <string name="escursioni_scarica">Scarica</string>
     <string name="escursioni_aggiorna">Aggiorna</string>
+    <string name="escursioni_gestisci">Gestisci</string>
     <string name="escursioni_pronto">Pronto a partire?</string>
     <string name="escursioni_controlla">Controlla prima di perdere la rete:</string>
     <string name="escursioni_permessi">Concedi i permessi</string>
@@ -197,6 +198,7 @@
     <!-- area docente -->
     <string name="docente_gruppi">Gruppi</string>
     <string name="docente_conteggi">Rilevazioni: %1$d · bozze %2$d · consegnate %3$d · restituite %4$d · pubblicate %5$d</string>
+    <string name="docente_gestisci">Gestisci escursione e gruppi</string>
     <string name="docente_da_rivedere">Da rivedere</string>
     <string name="docente_nessuna_da_rivedere">Nessuna rilevazione consegnata da rivedere.</string>
     <string name="docente_aggiorna">Aggiorna</string>
@@ -206,4 +208,56 @@
     <string name="docente_commento_obbligatorio">Scrivi un commento per il gruppo</string>
     <string name="docente_pubblica">Pubblica</string>
     <string name="docente_pubblica_messaggio">La rilevazione entrerà nel dataset dell\'escursione.</string>
+
+    <!-- area docente: gestione di un'escursione -->
+    <string name="gestione_titolo">Gestisci escursione</string>
+    <string name="gestione_data">%1$s · %2$s · a.a. %3$s</string>
+    <string name="gestione_modifica">Modifica i dati</string>
+    <string name="gestione_nessun_gruppo">Ancora nessun gruppo: gli studenti vedono l\'escursione solo quando sono in un gruppo.</string>
+    <string name="gestione_nota">Chi ha già scaricato l\'escursione riceve le modifiche toccando «Aggiorna» nell\'elenco delle escursioni.</string>
+    <string name="gestione_elimina">Elimina l\'escursione</string>
+    <string name="gestione_elimina_titolo">Eliminare l\'escursione?</string>
+    <string name="gestione_elimina_messaggio">Verranno eliminati anche i suoi gruppi. L\'operazione non si può annullare.</string>
+    <plurals name="gestione_docenti">
+        <item quantity="one">%1$d docente assegnato</item>
+        <item quantity="many">%1$d docenti assegnati</item>
+        <item quantity="other">%1$d docenti assegnati</item>
+    </plurals>
+    <plurals name="gestione_gruppo">
+        <item quantity="one">%1$d studente · leader: %2$s</item>
+        <item quantity="many">%1$d studenti · leader: %2$s</item>
+        <item quantity="other">%1$d studenti · leader: %2$s</item>
+    </plurals>
+
+    <!-- area docente: dati dell'escursione -->
+    <string name="escursione_nuova">Nuova escursione</string>
+    <string name="escursione_modifica">Modifica escursione</string>
+    <string name="escursione_nome">Nome</string>
+    <string name="escursione_data">Data</string>
+    <string name="escursione_rientro">Orario di rientro</string>
+    <string name="escursione_durata">Durata</string>
+    <string name="escursione_intera">Giornata intera</string>
+    <string name="escursione_mezza">Mezza giornata</string>
+    <string name="escursione_discipline">Discipline</string>
+    <string name="escursione_discipline_nota">Ogni disciplina ha già la sua scheda standard.</string>
+    <string name="disciplina_geologia">Geologia</string>
+    <string name="disciplina_botanica">Botanica</string>
+    <string name="disciplina_chimica">Chimica</string>
+    <string name="escursione_docenti">Altri docenti</string>
+    <string name="escursione_docenti_nota">Tu sei già assegnato. I docenti scelti potranno gestire l\'escursione e riceveranno gli SMS di SOS.</string>
+
+    <!-- area docente: gruppo -->
+    <string name="gruppo_nuovo">Nuovo gruppo</string>
+    <string name="gruppo_modifica">Modifica gruppo</string>
+    <string name="gruppo_nome">Nome del gruppo</string>
+    <string name="gruppo_studenti">Studenti (%1$d di %2$d)</string>
+    <string name="gruppo_vuoto">Nessuno studente scelto.</string>
+    <string name="gruppo_scegli_leader">Tocca il nome dello studente che fa da leader.</string>
+    <string name="gruppo_scegli_studenti">Scegli gli studenti</string>
+    <string name="gruppo_conferma">Conferma</string>
+    <string name="gruppo_pieno">Un gruppo ha al massimo %1$d studenti</string>
+    <string name="gruppo_nessuno_libero">Tutti gli studenti sono già in un altro gruppo</string>
+    <string name="gruppo_elimina">Elimina il gruppo</string>
+    <string name="gruppo_elimina_titolo">Eliminare il gruppo?</string>
+    <string name="gruppo_elimina_messaggio">I suoi studenti resteranno senza gruppo e non vedranno più l\'escursione.</string>
 </resources>

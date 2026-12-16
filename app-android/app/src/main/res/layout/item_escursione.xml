@@ -31,6 +31,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/testo_secondario" />
+
+            <!-- solo per i docenti: modifica dell'escursione e dei gruppi -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteGestisci"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="@dimen/tocco_minimo"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/escursioni_gestisci"
+                android:visibility="gone" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

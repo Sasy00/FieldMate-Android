@@ -42,7 +42,6 @@ public class AvanzamentoViewModel extends BaseViewModel {
             }
             return consegnate;
         });
-        aggiorna();
     }
 
     public LiveData<List<Messaggi.AvanzamentoGruppo>> gruppi() {

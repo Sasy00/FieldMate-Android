@@ -13,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.rnpz.fieldmate.R;
 import com.rnpz.fieldmate.dati.RilevazioneRiga;
+import com.rnpz.fieldmate.dati.entita.SessioneEntity;
 import com.rnpz.fieldmate.databinding.FragmentAvanzamentoBinding;
 import com.rnpz.fieldmate.databinding.ItemGruppoBinding;
 import com.rnpz.fieldmate.databinding.ItemRilevazioneBinding;
@@ -40,6 +41,11 @@ public class AvanzamentoFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(AvanzamentoViewModel.class);
 
         binding.pulsanteAggiorna.setOnClickListener(v -> viewModel.aggiorna());
+        binding.pulsanteGestisci.setOnClickListener(v -> {
+            SessioneEntity s = viewModel.sessione.getValue();
+            if (s == null || s.escursione_id == null) return;
+            NavHostFragment.findNavController(this).navigate(R.id.gestioneFragment, GestioneFragment.argomenti(s.escursione_id));
+        });
         viewModel.sottotitolo().observe(getViewLifecycleOwner(), binding.barra::setSubtitle);
         viewModel.caricamento().observe(getViewLifecycleOwner(),
                 c -> binding.caricamento.setVisibility(c ? View.VISIBLE : View.GONE));
@@ -49,11 +55,13 @@ public class AvanzamentoFragment extends Fragment {
         });
         viewModel.gruppi().observe(getViewLifecycleOwner(), this::mostraGruppi);
         viewModel.daRivedere.observe(getViewLifecycleOwner(), this::mostraDaRivedere);
+        viewModel.aggiorna(); // anche al ritorno dalla gestione, dove i gruppi possono essere cambiati
     }
 
     private void mostraGruppi(List<Messaggi.AvanzamentoGruppo> gruppi) {
         binding.elencoGruppi.removeAllViews();
         if (gruppi == null) return;
+        binding.testoNessunGruppo.setVisibility(gruppi.isEmpty() ? View.VISIBLE : View.GONE);
         for (Messaggi.AvanzamentoGruppo g : gruppi) {
             ItemGruppoBinding riga = ItemGruppoBinding.inflate(getLayoutInflater(), binding.elencoGruppi, false);
             int totale = g.bozze + g.consegnate + g.restituite + g.pubblicate;

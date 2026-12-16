@@ -10,6 +10,7 @@ import com.rnpz.fieldmate.dati.entita.AttivitaEntity;
 import com.rnpz.fieldmate.dati.entita.ContattoEmergenzaEntity;
 import com.rnpz.fieldmate.dati.entita.EscursioneEntity;
 import com.rnpz.fieldmate.dati.entita.PuntoCampionamentoEntity;
+import com.rnpz.fieldmate.dati.entita.SessioneEntity;
 import com.rnpz.fieldmate.dati.entita.SpecieEntity;
 import com.rnpz.fieldmate.dati.entita.StatoSyncEntity;
 import com.rnpz.fieldmate.rete.ApiService;
@@ -19,6 +20,7 @@ import com.rnpz.fieldmate.servizi.SyncWorker;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import retrofit2.Response;
 
@@ -56,15 +58,41 @@ public class EscursioneRepository {
         if (!risposta.isSuccessful() || p == null || p.escursione == null) {
             throw new ErroreServer(risposta.code(), Messaggi.erroreDa(risposta));
         }
+        Integer gruppoId = p.gruppo != null ? p.gruppo.id : null;
         database.runInTransaction(() -> {
+            SessioneEntity prima = database.sessioneDao().sessione();
             dao.salva(p.escursione, p.attivita, p.punti, p.contatti, p.specie);
+            // con un gruppo diverso si vedono rilevazioni diverse: la prossima ricezione riparte dall'inizio
+            if (prima != null && !Objects.equals(prima.gruppo_id, gruppoId)) dao.azzeraCursore(p.escursione.id);
             database.sessioneDao().impostaEscursione(p.escursione.id,
-                    p.gruppo != null ? p.gruppo.id : null,
+                    gruppoId,
                     p.gruppo != null ? p.gruppo.nome : null,
                     p.gruppo != null ? p.gruppo.leader_id : null);
         });
         SyncWorker.sincronizzaOra(context); // riceve subito le rilevazioni già presenti sul server
         return p;
+    }
+
+    /** Il docente ha modificato l'escursione: se è quella scaricata su questo telefono, aggiorna il pacchetto. */
+    public void aggiornaSeScaricata(int escursioneId) throws IOException, ErroreServer {
+        if (scaricata(escursioneId)) scaricaPacchetto(escursioneId);
+    }
+
+    /** Il docente ha eliminato l'escursione: se è quella scaricata su questo telefono, la si toglie. */
+    public void dimentica(int escursioneId) {
+        database.runInTransaction(() -> {
+            if (!scaricata(escursioneId)) return;
+            dao.svuotaEscursioni();
+            dao.svuotaAttivita();
+            dao.svuotaPunti();
+            dao.svuotaContatti();
+            database.sessioneDao().togliEscursione();
+        });
+    }
+
+    private boolean scaricata(int escursioneId) {
+        SessioneEntity s = database.sessioneDao().sessione();
+        return s != null && s.escursione_id != null && s.escursione_id == escursioneId;
     }
 
     // ---------------------------------------------------------------- dati del pacchetto, letti dal telefono

@@ -94,6 +94,10 @@ public abstract class PacchettoDao {
     @Query("UPDATE stato_sync SET cursore = 0")
     public abstract void azzeraCursori();
 
+    /** Lo studente ha cambiato gruppo: cambia ciò che può vedere, quindi va ricevuto tutto da capo. */
+    @Query("UPDATE stato_sync SET cursore = 0 WHERE escursione_id = :escursioneId")
+    public abstract void azzeraCursore(int escursioneId);
+
     // ---------------------------------------------------------------- scritture usate da salva()
 
     @Query("DELETE FROM escursione")

@@ -47,8 +47,6 @@ public class EscursioniViewModel extends BaseViewModel {
     public EscursioniViewModel(@NonNull Application application) {
         super(application);
         repository = app.escursioneRepository();
-        app.suDatabase(this::preparaRiepilogo);
-        caricaElenco();
     }
 
     public LiveData<List<Messaggi.EscursioneAssegnata>> elenco() {
@@ -67,13 +65,23 @@ public class EscursioniViewModel extends BaseViewModel {
         return riepilogo;
     }
 
+    /** Da chiamare ogni volta che si apre la schermata: tornando dalla gestione i dati possono essere cambiati. */
+    public void apri() {
+        app.suDatabase(this::preparaRiepilogo);
+        caricaElenco();
+    }
+
     /** Chiede al server le escursioni assegnate (serve la rete). */
     public void caricaElenco() {
         caricamento.setValue(true);
         errore.setValue(null);
         app.inRete(() -> {
             try {
-                elenco.postValue(repository.escursioniAssegnate());
+                List<Messaggi.EscursioneAssegnata> assegnate = repository.escursioniAssegnate();
+                elenco.postValue(assegnate);
+                if (scaricataNonPiuAssegnata(assegnate)) {
+                    errore.postValue("Non partecipi più all'escursione scaricata su questo telefono: scegline un'altra");
+                }
             } catch (ErroreServer e) {
                 errore.postValue(e.getMessage());
             } catch (IOException e) {
@@ -82,6 +90,16 @@ public class EscursioniViewModel extends BaseViewModel {
                 caricamento.postValue(false);
             }
         });
+    }
+
+    /** true se il docente ha eliminato l'escursione scaricata o ne ha tolto l'utente. */
+    private boolean scaricataNonPiuAssegnata(List<Messaggi.EscursioneAssegnata> assegnate) {
+        SessioneEntity s = app.sessioneRepository().sessione();
+        if (s == null || s.escursione_id == null) return false;
+        for (Messaggi.EscursioneAssegnata e : assegnate) {
+            if (e.id == s.escursione_id) return false;
+        }
+        return true;
     }
 
     /** Scarica (o aggiorna) il pacchetto offline dell'escursione. */

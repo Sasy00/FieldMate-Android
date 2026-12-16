@@ -55,6 +55,22 @@
                 android:orientation="vertical" />
 
             <TextView
+                android:id="@+id/testoNessunGruppo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gestione_nessun_gruppo"
+                android:textColor="@color/testo_secondario"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteGestisci"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/docente_gestisci" />
+
+            <TextView
                 android:id="@+id/titoloDaRivedere"
                 style="@style/FieldMate.TitoloSezione"
                 android:layout_width="wrap_content"

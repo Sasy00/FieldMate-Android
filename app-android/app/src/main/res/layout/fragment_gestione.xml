@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gestione di un'escursione da parte del docente: dati, gruppi ed eliminazione -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/indietro"
+        app:navigationIcon="@drawable/ic_indietro"
+        app:title="@string/gestione_titolo" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/caricamento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <!-- fuori dalla parte che scorre: l'errore si vede sempre -->
+    <TextView
+        android:id="@+id/testoErrore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margine"
+        android:background="@drawable/sfondo_avviso"
+        android:padding="16dp"
+        android:textColor="@color/avviso_scuro"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/contenuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine"
+            android:visibility="gone">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/FieldMate.Riquadro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/testoNome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/testoData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/testo_secondario" />
+
+                    <TextView
+                        android:id="@+id/testoRientro"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/testo_secondario" />
+
+                    <TextView
+                        android:id="@+id/testoDiscipline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/testo_secondario" />
+
+                    <TextView
+                        android:id="@+id/testoDocenti"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/testo_secondario" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteModifica"
+                style="@style/FieldMate.PulsanteBordato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/gestione_modifica" />
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/docente_gruppi" />
+
+            <LinearLayout
+                android:id="@+id/elencoGruppi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/testoNessunGruppo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gestione_nessun_gruppo"
+                android:textColor="@color/testo_secondario"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteNuovoGruppo"
+                style="@style/FieldMate.PulsanteBordato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/gruppo_nuovo"
+                app:icon="@drawable/ic_aggiungi" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/gestione_nota"
+                android:textColor="@color/testo_secondario" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteElimina"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/gestione_elimina"
+                android:textColor="@color/sos"
+                app:icon="@drawable/ic_elimina"
+                app:iconTint="@color/sos" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -125,7 +125,14 @@ public class MainActivity extends AppCompatActivity {
     /** Schermata iniziale dopo l'accesso o il download del pacchetto. */
     public void vaiAllaHome(boolean docente) {
         navigazione.navigate(R.id.mappaFragment, null, svuotaPila());
-        if (docente) navigazione.navigate(R.id.avanzamentoFragment);
+        // come se il docente toccasse «Avanzamento» nella barra in basso: con un semplice navigate() la schermata
+        // resterebbe «dentro» la sezione della mappa e il pulsante «Mappa» riaprirebbe sempre Avanzamento
+        if (docente) binding.navigazione.setSelectedItemId(R.id.avanzamentoFragment);
+    }
+
+    /** Il docente ha eliminato l'escursione scaricata: ne sceglie un'altra prima di usare il resto dell'app. */
+    public void vaiAlleEscursioni() {
+        navigazione.navigate(R.id.escursioniFragment, null, svuotaPila());
     }
 
     /** Opzioni di navigazione che tolgono tutte le schermate precedenti (il tasto indietro esce dall'app). */

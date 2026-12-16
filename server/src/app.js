@@ -13,6 +13,8 @@ app.get('/api/salute', (req, res) => res.json({ stato: 'ok' }));
 app.use('/api/auth', require('./routes/auth'));
 // tutte le altre rotte richiedono il token di accesso
 app.use('/api/escursioni', richiediAccesso, require('./routes/escursioni'));
+app.use('/api/gruppi', richiediAccesso, require('./routes/gruppi'));
+app.use('/api/utenti', richiediAccesso, require('./routes/utenti'));
 app.use('/api/sync', richiediAccesso, require('./routes/sync'));
 app.use('/api/foto', richiediAccesso, require('./routes/foto'));
 app.use('/api/rilevazioni', richiediAccesso, require('./routes/rilevazioni'));

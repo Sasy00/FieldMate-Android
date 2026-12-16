@@ -25,6 +25,7 @@ import com.rnpz.fieldmate.databinding.ItemEscursioneBinding;
 import com.rnpz.fieldmate.rete.Messaggi;
 import com.rnpz.fieldmate.ui.Colori;
 import com.rnpz.fieldmate.ui.Formato;
+import com.rnpz.fieldmate.ui.docente.GestioneFragment;
 
 import java.util.List;
 import java.util.Map;
@@ -35,6 +36,8 @@ public class EscursioniFragment extends Fragment {
     private FragmentEscursioniBinding binding;
     private EscursioniViewModel viewModel;
     private EscursioniViewModel.Riepilogo riepilogo;
+    /** il docente può anche creare e gestire le escursioni (RF03) */
+    private boolean docente;
 
     /** Richiesta dei permessi di posizione e SMS: serve averli prima di partire, perché sul campo manca la rete. */
     private final ActivityResultLauncher<String[]> richiestaPermessi = registerForActivityResult(
@@ -61,7 +64,15 @@ public class EscursioniFragment extends Fragment {
             if (riepilogo != null) ((MainActivity) requireActivity()).vaiAllaHome(riepilogo.docente);
         });
 
-        viewModel.sessione.observe(getViewLifecycleOwner(), s -> binding.barra.setSubtitle(s != null ? s.nomeCompleto() : null));
+        binding.pulsanteNuova.setOnClickListener(v -> NavHostFragment.findNavController(this)
+                .navigate(R.id.modificaEscursioneFragment, GestioneFragment.argomenti(0)));
+
+        viewModel.sessione.observe(getViewLifecycleOwner(), s -> {
+            binding.barra.setSubtitle(s != null ? s.nomeCompleto() : null);
+            docente = s != null && s.isDocente();
+            binding.pulsanteNuova.setVisibility(docente ? View.VISIBLE : View.GONE);
+            mostraElenco(viewModel.elenco().getValue()); // «Gestisci» c'è solo per il docente
+        });
         viewModel.caricamento().observe(getViewLifecycleOwner(),
                 c -> binding.caricamento.setVisibility(c ? View.VISIBLE : View.GONE));
         viewModel.errore().observe(getViewLifecycleOwner(), errore -> {
@@ -78,6 +89,7 @@ public class EscursioniFragment extends Fragment {
             String testo = evento.prendi();
             if (testo != null) Snackbar.make(binding.getRoot(), testo, Snackbar.LENGTH_LONG).show();
         });
+        viewModel.apri();
     }
 
     @Override
@@ -100,6 +112,9 @@ public class EscursioniFragment extends Fragment {
             boolean scaricata = riepilogo != null && riepilogo.escursioneId == e.id;
             riga.pulsanteScarica.setText(scaricata ? R.string.escursioni_aggiorna : R.string.escursioni_scarica);
             riga.pulsanteScarica.setOnClickListener(v -> viewModel.scarica(e));
+            riga.pulsanteGestisci.setVisibility(docente ? View.VISIBLE : View.GONE);
+            riga.pulsanteGestisci.setOnClickListener(v -> NavHostFragment.findNavController(this)
+                    .navigate(R.id.gestioneFragment, GestioneFragment.argomenti(e.id)));
             binding.elencoEscursioni.addView(riga.getRoot());
         }
     }

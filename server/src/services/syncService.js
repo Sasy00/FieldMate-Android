@@ -117,16 +117,17 @@ async function applicaRilevazione(utente, el) {
 }
 
 // Evento SOS: lo invia qualunque membro del gruppo. L'id è un UUID del telefono, quindi un secondo invio non crea doppioni.
+// Vale il gruppo attuale dello studente: se il docente lo ha spostato dopo il download, l'SOS non va perso.
 async function applicaEventoSos(utente, el) {
   const e = el.evento_sos;
   if (!e || !e.id) throw new ErroreApi(422, 'Elemento incompleto');
   const gruppo = await prisma.gruppo.findUnique({ where: { id: e.gruppo_id ?? -1 } });
   if (!gruppo) throw new ErroreApi(422, 'Gruppo inesistente');
   const proprio = await gruppoDelloStudente(utente.id, gruppo.escursione_id);
-  if (!proprio || proprio.id !== gruppo.id) throw new ErroreApi(403, 'Gruppo non valido');
+  if (!proprio) throw new ErroreApi(403, 'Non partecipi a questa escursione');
   await prisma.evento_sos.createMany({
     data: [{
-      id: e.id, utente_id: utente.id, gruppo_id: gruppo.id, lat: e.lat ?? null, lon: e.lon ?? null,
+      id: e.id, utente_id: utente.id, gruppo_id: proprio.id, lat: e.lat ?? null, lon: e.lon ?? null,
       accuratezza_m: e.accuratezza_m ?? null, avvenuto_il: data(e.avvenuto_il) ?? new Date(), sms_inviato: e.sms_inviato === 1,
     }],
     skipDuplicates: true,

@@ -239,7 +239,11 @@ public class SyncRepository {
             for (String id : pull.rimosse) {
                 if (coda.inCoda(id) == 0) rilevazioni.elimina(id);
             }
-            pacchetto.aggiornaCursore(escursioneId, pull.cursore, System.currentTimeMillis());
+            // se durante la ricezione il cursore è stato azzerato (cambio di gruppo), resta azzerato:
+            // la prossima volta si riceve tutto da capo
+            StatoSyncEntity adesso = pacchetto.statoSync(escursioneId);
+            boolean azzerato = adesso != null && adesso.cursore < cursore;
+            pacchetto.aggiornaCursore(escursioneId, azzerato ? adesso.cursore : pull.cursore, System.currentTimeMillis());
             return aggiornate;
         });
     }

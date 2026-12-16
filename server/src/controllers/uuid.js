@@ -8,4 +8,4 @@ function uuidDa(req) {
   return req.params.id;
 }
 
-module.exports = { uuidDa };
+module.exports = { uuidDa, FORMATO_UUID };

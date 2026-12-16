@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modulo per creare o modificare un'escursione (solo docenti) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barra"
+        style="@style/FieldMate.Barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/indietro"
+        app:navigationIcon="@drawable/ic_indietro"
+        app:title="@string/escursione_nuova" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/caricamento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <!-- fuori dalla parte che scorre: l'errore si vede sempre -->
+    <TextView
+        android:id="@+id/testoErrore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margine"
+        android:background="@drawable/sfondo_avviso"
+        android:padding="16dp"
+        android:textColor="@color/avviso_scuro"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/contenuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margine"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/FieldMate.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/escursione_nome">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/testoNome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:maxLength="80" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- data e orario si scelgono da una finestra: il campo si tocca ma non ci si scrive -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/FieldMate.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/escursione_data">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/testoData"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/FieldMate.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/escursione_rientro">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/testoRientro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/escursione_durata" />
+
+            <RadioGroup
+                android:id="@+id/gruppoTipo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/sceltaIntera"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/tocco_minimo"
+                    android:text="@string/escursione_intera" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/sceltaMezza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/tocco_minimo"
+                    android:text="@string/escursione_mezza" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/escursione_discipline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/escursione_discipline_nota"
+                android:textColor="@color/testo_secondario" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/sceltaGeologia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/disciplina_geologia" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/sceltaBotanica"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/disciplina_botanica" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/sceltaChimica"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/tocco_minimo"
+                android:text="@string/disciplina_chimica" />
+
+            <TextView
+                style="@style/FieldMate.TitoloSezione"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/escursione_docenti" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/escursione_docenti_nota"
+                android:textColor="@color/testo_secondario" />
+
+            <LinearLayout
+                android:id="@+id/elencoDocenti"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pulsanteSalva"
+        style="@style/FieldMate.Pulsante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margine"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/margine"
+        android:layout_marginBottom="8dp"
+        android:text="@string/salva"
+        android:visibility="gone" />
+</LinearLayout>

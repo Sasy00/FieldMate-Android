@@ -26,6 +26,10 @@ public interface SessioneDao {
             + "gruppo_nome = :gruppoNome, leader_id = :leaderId")
     void impostaEscursione(int escursioneId, Integer gruppoId, String gruppoNome, String leaderId);
 
+    /** L'escursione scaricata è stata eliminata: l'utente resta collegato ma senza escursione. */
+    @Query("UPDATE sessione SET escursione_id = NULL, gruppo_id = NULL, gruppo_nome = NULL, leader_id = NULL")
+    void togliEscursione();
+
     @Query("DELETE FROM sessione")
     void elimina();
 }

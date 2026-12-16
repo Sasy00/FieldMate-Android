@@ -9,7 +9,7 @@ import androidx.room.PrimaryKey;
 public class EscursioneEntity {
     @PrimaryKey public int id;
     @NonNull public String nome = "";
-    /** «giornata_intera» oppure «piu_giorni» */
+    /** «mezza_giornata» oppure «giornata_intera» */
     @NonNull public String tipo = "";
     /** data dell'escursione, in millisecondi */
     public long data;

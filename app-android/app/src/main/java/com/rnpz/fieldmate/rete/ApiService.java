@@ -5,6 +5,7 @@ import java.util.List;
 import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
@@ -47,4 +48,31 @@ public interface ApiService {
 
     @POST("rilevazioni/{id}/pubblica")
     Call<Messaggi.CambioStato> pubblica(@Path("id") String rilevazioneId);
+
+    // ---------------------------------------------------------------- gestione del docente (RF03, RF04)
+
+    /** ruolo: «studente» oppure «docente» */
+    @GET("utenti")
+    Call<List<Messaggi.Utente>> utenti(@Query("ruolo") String ruolo);
+
+    @GET("escursioni/{id}")
+    Call<Messaggi.DettaglioEscursione> dettaglioEscursione(@Path("id") int escursioneId);
+
+    @POST("escursioni")
+    Call<Messaggi.DettaglioEscursione> creaEscursione(@Body Messaggi.DatiEscursione dati);
+
+    @PUT("escursioni/{id}")
+    Call<Messaggi.DettaglioEscursione> modificaEscursione(@Path("id") int escursioneId, @Body Messaggi.DatiEscursione dati);
+
+    @DELETE("escursioni/{id}")
+    Call<Void> eliminaEscursione(@Path("id") int escursioneId);
+
+    @POST("escursioni/{id}/gruppi")
+    Call<Void> creaGruppo(@Path("id") int escursioneId, @Body Messaggi.DatiGruppo dati);
+
+    @PUT("gruppi/{id}")
+    Call<Void> modificaGruppo(@Path("id") int gruppoId, @Body Messaggi.DatiGruppo dati);
+
+    @DELETE("gruppi/{id}")
+    Call<Void> eliminaGruppo(@Path("id") int gruppoId);
 }

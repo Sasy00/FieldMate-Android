@@ -220,6 +220,17 @@
                 android:textColor="@color/testo_secondario"
                 android:visibility="gone" />
 
+            <!-- solo per i docenti -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pulsanteNuova"
+                style="@style/FieldMate.PulsanteBordato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/escursione_nuova"
+                android:visibility="gone"
+                app:icon="@drawable/ic_aggiungi" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/pulsanteRicarica"
                 style="@style/Widget.Material3.Button.TextButton"

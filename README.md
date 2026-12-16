@@ -52,9 +52,13 @@ cd server
 npm test
 ```
 
-I test usano il database `fieldmate_test` (lo ricreano a ogni esecuzione) e provano la sincronizzazione:
-invio ripetuto senza doppioni, 100 rilevazioni inviate a blocchi con interruzioni, versioni superate rifiutate,
-solo il leader scrive, consegna, revisione del docente, visibilità tra gruppi ed evento SOS.
+I test usano il database `fieldmate_test` (lo ricreano da zero, non toccano i dati di sviluppo) e sono in due file:
+
+- `test/sync.test.js`, la sincronizzazione: invio ripetuto senza doppioni, 100 rilevazioni inviate a blocchi con
+  interruzioni, versioni superate rifiutate, solo il leader scrive, consegna, revisione del docente, visibilità
+  tra gruppi ed evento SOS;
+- `test/gestione.test.js`, la gestione del docente: permessi, creazione e modifica di un'escursione, regole dei gruppi
+  e del leader, eliminazioni bloccate se ci sono già dei dati.
 
 ## Avviare l'app Android
 
@@ -77,7 +81,7 @@ La versione di debug accetta `http`; la versione di release accetta solo `https`
 
 ### Test dell'app
 
-I test JUnit del `Validatore` (controlli dei valori e campi mancanti alla consegna) girano sul computer, senza telefono:
+I test JUnit (controlli dei valori, campi mancanti alla consegna, data dell'escursione) girano sul computer, senza telefono:
 in Android Studio tasto destro su `app/src/test` → **Run Tests**, oppure da terminale nella cartella `app-android`:
 
 ```powershell
@@ -112,7 +116,28 @@ Dopo 5 password sbagliate l'account si blocca per 15 minuti.
   rete, con la coda di invio, gli identificativi di modifica (niente doppioni) e il rifiuto delle versioni superate.
 - **SOS**: si tiene premuto 3 secondi, poi 5 secondi per annullare; registra l'evento, manda un SMS ai docenti con
   la posizione e apre il telefono con il 112. **Rubrica** con orario di rientro, chiamate e SMS.
-- **Area docente minima**: avanzamento dei gruppi, rilevazioni consegnate da pubblicare o restituire con un commento.
+- **Area docente**: avanzamento dei gruppi, rilevazioni consegnate da pubblicare o restituire con un commento,
+  gestione di escursioni e gruppi.
+
+### Gestire escursioni e gruppi (docenti)
+
+Serve la rete. Da **Profilo → Cambia escursione** (oppure subito dopo il primo accesso):
+
+1. **Nuova escursione**: nome, data, orario di rientro, durata, discipline ed eventuali altri docenti.
+   Chi la crea è assegnato in automatico; ogni disciplina riceve la sua scheda standard e la rubrica di emergenza
+   contiene il 112 e i docenti assegnati.
+2. **Gestisci → Nuovo gruppo**: nome, da 1 a 7 studenti e un leader. Uno studente sta in un solo gruppo per escursione
+   e vede l'escursione solo quando è in un gruppo.
+3. Se si cambia qualcosa dopo che gli studenti hanno scaricato l'escursione, loro toccano **Aggiorna** nell'elenco.
+
+Un'escursione la gestiscono solo i docenti assegnati. Non si può eliminare un'escursione o un gruppo, né togliere
+una disciplina, se ci sono già dei dati raccolti sul campo.
+
+### Cosa non si fa dall'app
+
+- Creare gli account e importare il catalogo delle specie: si caricano con `server/prisma/seed.js`.
+- Modificare punti di campionamento, campi obbligatori, intervalli e regole di visibilità: le escursioni nuove usano
+  le schede standard di `server/src/configurazioni.js`. Non avendo punti di campionamento, in chimica basta la posizione.
 
 Sicurezza (D5, CR-02): il database del telefono non è cifrato ma è escluso dai backup; il token di rinnovo è cifrato
 con l'Android Keystore e la password non viene mai salvata.

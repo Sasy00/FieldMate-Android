@@ -41,6 +41,37 @@
         android:name="com.rnpz.fieldmate.ui.docente.AvanzamentoFragment"
         android:label="@string/nav_avanzamento" />
 
+    <!-- gestione di escursioni e gruppi (solo docenti); l'id 0 vuol dire «nuovo» -->
+    <fragment
+        android:id="@+id/gestioneFragment"
+        android:name="com.rnpz.fieldmate.ui.docente.GestioneFragment"
+        android:label="@string/gestione_titolo">
+        <argument
+            android:name="escursioneId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/modificaEscursioneFragment"
+        android:name="com.rnpz.fieldmate.ui.docente.ModificaEscursioneFragment"
+        android:label="@string/escursione_nuova">
+        <argument
+            android:name="escursioneId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/modificaGruppoFragment"
+        android:name="com.rnpz.fieldmate.ui.docente.ModificaGruppoFragment"
+        android:label="@string/gruppo_nuovo">
+        <argument
+            android:name="escursioneId"
+            app:argType="integer" />
+        <argument
+            android:name="gruppoId"
+            app:argType="integer" />
+    </fragment>
+
     <fragment
         android:id="@+id/schedaFragment"
         android:name="com.rnpz.fieldmate.ui.scheda.SchedaFragment"

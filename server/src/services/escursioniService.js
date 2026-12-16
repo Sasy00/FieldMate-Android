@@ -10,6 +10,9 @@ function formaEscursione(e) {
   return { id: e.id, nome: e.nome, tipo: e.tipo, data: e.data.getTime(), orario_rientro: ora(e.orario_rientro) };
 }
 
+// la più recente per prima
+const perData = (a, b) => b.data - a.data || b.id - a.id;
+
 // Escursioni dell'utente: per lo studente anche il suo gruppo e il leader.
 async function elenco(utente) {
   if (utente.ruolo === 'studente') {
@@ -22,10 +25,10 @@ async function elenco(utente) {
       gruppo_id: a.gruppo.id,
       gruppo_nome: a.gruppo.nome,
       leader_id: a.gruppo.leader_id,
-    }));
+    })).sort(perData);
   }
   const righe = await prisma.escursione_docente.findMany({ where: { docente_id: utente.id }, include: { escursione: true } });
-  return righe.map((d) => formaEscursione(d.escursione));
+  return righe.map((d) => formaEscursione(d.escursione)).sort(perData);
 }
 
 // Pacchetto offline: tutto ciò che serve sul campo senza rete (RF05): configurazione, punti, specie, contatti.

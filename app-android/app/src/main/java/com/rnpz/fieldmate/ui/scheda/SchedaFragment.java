@@ -185,7 +185,9 @@ public class SchedaFragment extends Fragment {
         binding.testoPosizione.setText(descriviPosizione(r));
         binding.pulsantePosizione.setVisibility(modificabile ? View.VISIBLE : View.GONE);
         boolean chimica = AttivitaEntity.CHIMICA.equals(disciplina);
-        binding.campoPunto.setVisibility(chimica ? View.VISIBLE : View.GONE);
+        // un'escursione creata dal docente può non avere punti: in quel caso la configurazione non lo chiede
+        boolean conPunto = chimica && (v.configurazione.punto_obbligatorio || v.punto != null);
+        binding.campoPunto.setVisibility(conPunto ? View.VISIBLE : View.GONE);
         binding.campoPunto.setEnabled(modificabile);
         binding.testoPunto.setText(v.punto != null ? etichettaPunto(v.punto) : "", false);
 

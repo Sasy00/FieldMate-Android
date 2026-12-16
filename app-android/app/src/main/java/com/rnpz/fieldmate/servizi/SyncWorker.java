@@ -46,6 +46,10 @@ public class SyncWorker extends Worker {
                 app.syncRepository().avvisa("Sessione scaduta: accedi di nuovo per inviare i dati");
                 return Result.failure();
             }
+            if (e.codice == 403) { // il docente ha tolto l'utente dall'escursione, oppure l'ha eliminata
+                app.syncRepository().avvisa("Non partecipi più a questa escursione: scegline un'altra dal profilo");
+                return Result.failure();
+            }
             return Result.retry();
         } catch (IOException e) {
             return Result.retry(); // rete assente o server irraggiungibile

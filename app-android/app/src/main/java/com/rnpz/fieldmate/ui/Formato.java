@@ -50,6 +50,14 @@ public final class Formato {
         return formato.format(new Date(millisecondi));
     }
 
+    /** Giorno scelto nel calendario → mezzanotte UTC in millisecondi, come la vuole il server (mese da 0 a 11). */
+    public static long giorno(int anno, int mese, int giorno) {
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        c.clear();
+        c.set(anno, mese, giorno);
+        return c.getTimeInMillis();
+    }
+
     /** «oggi alle 08:12», «15/06 alle 08:12» oppure «mai». */
     public static String quando(Long millisecondi) {
         if (millisecondi == null) return "mai";
@@ -103,7 +111,7 @@ public final class Formato {
 
     public static String tipoEscursione(String tipo) {
         if ("giornata_intera".equals(tipo)) return "Giornata intera";
-        if ("piu_giorni".equals(tipo)) return "Più giorni";
+        if ("mezza_giornata".equals(tipo)) return "Mezza giornata";
         return tipo == null ? "" : tipo;
     }
 

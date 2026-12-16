@@ -41,6 +41,10 @@ public final class Messaggi {
         public String nome;
         public String cognome;
         public String ruolo;
+
+        public String nomeCompleto() {
+            return nome + " " + cognome;
+        }
     }
 
     public static class LoginRisposta {
@@ -158,6 +162,76 @@ public final class Messaggi {
     public static class CambioStato {
         public String stato;
         public int versione;
+    }
+
+    // ---------------------------------------------------------------- gestione del docente (escursioni e gruppi)
+
+    /** Gruppo con i suoi studenti, come lo vede il docente che lo modifica. */
+    public static class GruppoConStudenti {
+        public int id;
+        public String nome;
+        public String leader_id;
+        public List<Utente> studenti = new ArrayList<>();
+    }
+
+    /** Escursione con tutto ciò che il docente può modificare (GET escursioni/{id}). */
+    public static class DettaglioEscursione {
+        public int id;
+        public String nome;
+        public String tipo;
+        public long data;
+        public String orario_rientro;
+        /** anno accademico, per esempio «2026/27»: lo ricava il server dalla data */
+        public String anno;
+        public List<String> discipline = new ArrayList<>();
+        /** id dei docenti assegnati */
+        public List<String> docenti = new ArrayList<>();
+        public List<GruppoConStudenti> gruppi = new ArrayList<>();
+    }
+
+    /** Dati di un'escursione da creare o modificare (POST escursioni, PUT escursioni/{id}). */
+    public static class DatiEscursione {
+        public static final String MEZZA_GIORNATA = "mezza_giornata";
+        public static final String GIORNATA_INTERA = "giornata_intera";
+
+        public String nome = "";
+        public String tipo = GIORNATA_INTERA;
+        /** mezzanotte UTC del giorno, in millisecondi; null finché il docente non la sceglie */
+        public Long data;
+        /** «17:30»; null finché il docente non lo sceglie */
+        public String orario_rientro;
+        public List<String> discipline = new ArrayList<>();
+        /** id degli altri docenti: chi salva è assegnato in automatico */
+        public List<String> docenti = new ArrayList<>();
+
+        /** Copia da inviare al server mentre l'originale resta collegato alla schermata. */
+        public DatiEscursione copia() {
+            DatiEscursione d = new DatiEscursione();
+            d.nome = nome;
+            d.tipo = tipo;
+            d.data = data;
+            d.orario_rientro = orario_rientro;
+            d.discipline = new ArrayList<>(discipline);
+            d.docenti = new ArrayList<>(docenti);
+            return d;
+        }
+    }
+
+    /** Dati di un gruppo da creare o modificare (POST escursioni/{id}/gruppi, PUT gruppi/{id}). */
+    public static class DatiGruppo {
+        public String nome = "";
+        public String leader_id;
+        /** id degli studenti */
+        public List<String> studenti = new ArrayList<>();
+
+        /** Copia da inviare al server mentre l'originale resta collegato alla schermata. */
+        public DatiGruppo copia() {
+            DatiGruppo d = new DatiGruppo();
+            d.nome = nome;
+            d.leader_id = leader_id;
+            d.studenti = new ArrayList<>(studenti);
+            return d;
+        }
     }
 
     /** Corpo delle risposte di errore del server: { "errore": "..." } */
